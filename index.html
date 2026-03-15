@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🌸 El Mundo de Nahomy 🌸</title>
+<style>
+/* ===== FUENTES ===== */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700;900&display=swap');
+
+/* ===== VARIABLES ===== */
+:root {
+  --pink: #FF6EB4;
+  --pink-light: #FFB3D9;
+  --pink-pale: #FFE5F3;
+  --yellow: #FFD93D;
+  --yellow-light: #FFF3B0;
+  --mint: #6BCFB2;
+  --mint-light: #B8EAD8;
+  --lavender: #C084FC;
+  --lavender-light: #EDE9FE;
+  --sky: #60C8F5;
+  --orange: #FF9F43;
+  --white: #FFFDF9;
+  --text-dark: #3D1F5A;
+  --shadow: 0 8px 32px rgba(255,110,180,0.2);
+  --shadow-strong: 0 12px 40px rgba(255,110,180,0.35);
+  --radius: 24px;
+  --radius-xl: 40px;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--pink-pale);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ===== CANVAS MAGIC PARTICLES ===== */
+#magic-canvas {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ===== SCREENS ===== */
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+}
+.screen.active { display: flex; flex-direction: column; }
+
+/* ===== WELCOME SCREEN ===== */
+#screen-welcome {
+  background: linear-gradient(160deg, #FFE9F7 0%, #FFF6E0 50%, #E8F8FF 100%);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  overflow: hidden;
+}
+
+.welcome-bg {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.float-flower {
+  position: absolute;
+  font-size: 2.5rem;
+  animation: floatUp linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+
+.welcome-content { position: relative; z-index: 2; }
+
+.welcome-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(2.2rem, 8vw, 4.5rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--pink), var(--lavender), var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  animation: titlePop 1s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes titlePop {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.welcome-emoji {
+  font-size: clamp(3rem, 12vw, 6rem);
+  display: block;
+  margin-bottom: 16px;
+  animation: emojiFloat 3s ease-in-out infinite;
+}
+
+@keyframes emojiFloat {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+.welcome-subtitle {
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  color: #7B5E8A;
+  margin-bottom: 40px;
+  font-weight: 600;
+  animation: fadeSlideUp 1s 0.5s both;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== BUTTONS ===== */
+.btn-magic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 40px;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  min-width: 200px;
+}
+
+.btn-magic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.2);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.btn-magic:hover::after, .btn-magic:active::after { opacity: 1; }
+.btn-magic:hover { transform: scale(1.07) translateY(-3px); box-shadow: var(--shadow-strong); }
+.btn-magic:active { transform: scale(0.96); }
+
+.btn-enter {
+  background: linear-gradient(135deg, var(--pink), var(--lavender));
+  color: white;
+  box-shadow: var(--shadow);
+  animation: fadeSlideUp 1s 0.8s both;
+}
+
+/* ===== MAIN MENU ===== */
+#screen-menu {
+  background: linear-gradient(160deg, #FFF0FA 0%, #FFF8E7 60%, #EAF9F5 100%);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  gap: 30px;
+}
+
+.menu-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1.8rem, 7vw, 3.5rem);
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.menu-cards {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 700px;
+}
+
+.menu-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: var(--shadow);
+  border: 3px solid transparent;
+  flex: 1 1 220px;
+  max-width: 280px;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: var(--radius-xl);
+}
+
+.menu-card:hover { transform: scale(1.06) translateY(-6px); }
+.menu-card:active { transform: scale(0.96); }
+
+.card-flower::before { background: linear-gradient(135deg, var(--pink-pale), #FFD6EE); }
+.card-chick::before { background: linear-gradient(135deg, var(--yellow-light), #FFE8A0); }
+.menu-card:hover::before { opacity: 1; }
+
+.card-emoji {
+  font-size: clamp(3.5rem, 10vw, 5rem);
+  display: block;
+  animation: emojiFloat 3s ease-in-out infinite;
+  position: relative; z-index: 1;
+}
+
+.card-chick-emoji { animation-delay: 0.5s; }
+
+.card-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1.3rem, 5vw, 1.7rem);
+  font-weight: 800;
+  position: relative; z-index: 1;
+}
+
+.card-flower .card-title { color: var(--pink); }
+.card-chick .card-title { color: #D4AA00; }
+
+/* ===== TOP NAV ===== */
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 2px solid rgba(255,110,180,0.15);
+  flex-shrink: 0;
+}
+
+.btn-back {
+  background: var(--pink-pale);
+  border: 2px solid var(--pink-light);
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--pink);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.btn-back:hover { background: var(--pink-light); transform: translateX(-3px); }
+
+.nav-title {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  color: var(--text-dark);
+  flex: 1;
+}
+
+/* ===== FLOWERS SECTION ===== */
+#screen-flowers {
+  background: linear-gradient(180deg, #FFF0FA 0%, #FFF8F3 100%);
+}
+
+.section-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: y proximity;
+}
+
+/* Sub-sections */
+.sub-section {
+  min-height: 100svh;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  align-items: center;
+}
+
+.sub-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 16px;
+  color: var(--text-dark);
+}
+
+/* ===== DRAWING SECTION ===== */
+.draw-container {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.color-palette {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.color-dot {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  flex-shrink: 0;
+}
+.color-dot:hover, .color-dot.active {
+  transform: scale(1.25);
+  border-color: white;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+
+.canvas-wrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(255,110,180,0.2);
+  background: white;
+  border: 3px solid var(--pink-light);
+  touch-action: none;
+}
+
+#draw-canvas, #guide-canvas {
+  display: block;
+  touch-action: none;
+}
+
+#guide-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  pointer-events: none;
+  opacity: 0.25;
+}
+
+.draw-tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.flower-guide-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 500px;
+}
+
+.flower-guide-btn {
+  background: white;
+  border: 2px solid var(--pink-light);
+  border-radius: 50px;
+  padding: 6px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-dark);
+}
+.flower-guide-btn:hover, .flower-guide-btn.active {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: white;
+  transform: scale(1.05);
+}
+
+.btn-tool {
+  background: white;
+  border: 2px solid var(--pink-light);
+  border-radius: 50px;
+  padding: 10px 18px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.btn-tool:hover { background: var(--pink-pale); border-color: var(--pink); transform: scale(1.05); }
+.btn-tool:active { transform: scale(0.95); }
+
+.btn-send-wa {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  border: none;
+  border-radius: 50px;
+  padding: 14px 28px;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+}
+.btn-send-wa:hover { transform: scale(1.07) translateY(-3px); box-shadow: 0 10px 30px rgba(37,211,102,0.4); }
+.btn-send-wa:active { transform: scale(0.95); }
+
+/* Size slider */
+.size-row {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.9rem; font-weight: 700; color: var(--text-dark);
+}
+input[type=range] {
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 10px;
+  background: var(--pink-light);
+  outline: none;
+  width: 120px;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--pink);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255,110,180,0.4);
+}
+
+/* ===== BOUQUET SECTION ===== */
+.bouquet-wrap {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+#bouquet-canvas {
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(255,110,180,0.18);
+  background: radial-gradient(ellipse at 50% 80%, #fff5fc, #fffbf0);
+  border: 2px solid var(--pink-light);
+  display: block;
+  max-width: 100%;
+  touch-action: none;
+}
+
+.flower-picker {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 400px;
+}
+
+.flower-pick-btn {
+  background: white;
+  border: 2px solid var(--pink-light);
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  position: relative;
+}
+.flower-pick-btn:hover { transform: scale(1.2) translateY(-4px); border-color: var(--pink); }
+.flower-pick-btn:active { transform: scale(0.95); }
+.flower-pick-btn .tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%; transform: translateX(-50%);
+  background: var(--text-dark);
+  color: white;
+  font-size: 0.7rem;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.flower-pick-btn:hover .tooltip { opacity: 1; }
+
+/* ===== 3D BOUQUET VIEW ===== */
+#screen-3d {
+  background: #1a0a2e;
+  align-items: center;
+  justify-content: center;
+}
+
+#threejs-container {
+  width: 100%; height: 100vh;
+  position: relative;
+}
+
+.view3d-controls {
+  position: absolute;
+  bottom: 30px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 12px;
+  z-index: 10;
+}
+
+/* ===== GARDEN SECTION ===== */
+.garden-wrap {
+  width: 100%; max-width: 700px;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 16px;
+}
+
+.garden-scene {
+  width: 100%; height: 280px;
+  background: linear-gradient(180deg, #87CEEB 0%, #A8E6CF 60%, #90EE90 100%);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid var(--mint-light);
+  box-shadow: var(--shadow);
+}
+
+.garden-ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  background: linear-gradient(180deg, #90EE90, #5D8A3C);
+  border-radius: 0 0 21px 21px;
+}
+
+.garden-flower-planted {
+  position: absolute;
+  font-size: 1.8rem;
+  bottom: 50px;
+  animation: swayFlower 3s ease-in-out infinite;
+  cursor: default;
+  transform-origin: bottom center;
+}
+
+@keyframes swayFlower {
+  0%,100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+.butterfly {
+  position: absolute;
+  font-size: 1.4rem;
+  animation: flyButterfly linear infinite;
+}
+
+@keyframes flyButterfly {
+  0% { left: -10%; top: 30%; }
+  25% { top: 20%; }
+  50% { left: 55%; top: 35%; }
+  75% { top: 15%; }
+  100% { left: 110%; top: 30%; }
+}
+
+.petal-fall {
+  position: absolute;
+  font-size: 0.9rem;
+  animation: petalDrop linear infinite;
+  top: -20px;
+}
+
+@keyframes petalDrop {
+  0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.8; }
+  100% { transform: translateY(300px) rotate(360deg) translateX(40px); opacity: 0; }
+}
+
+/* ===== CHICK SECTION ===== */
+#screen-chick {
+  background: linear-gradient(180deg, #FFFDE7 0%, #FFF8E1 100%);
+}
+
+.chick-content {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; padding: 20px 16px;
+  gap: 20px; overflow-y: auto;
+}
+
+.chick-stage {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+
+#chick-canvas {
+  display: block;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 20px rgba(255,200,0,0.35));
+  transition: transform 0.3s;
+}
+
+.chick-mood {
+  position: absolute;
+  top: -10px; right: -10px;
+  font-size: 1.8rem;
+  animation: moodBounce 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes moodBounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Stats bars */
+.stats-grid {
+  width: 100%; max-width: 400px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+.stat-row {
+  display: flex; align-items: center; gap: 10px;
+}
+
+.stat-label {
+  font-weight: 700; font-size: 0.9rem;
+  min-width: 36px; text-align: center; font-size: 1.2rem;
+}
+
+.stat-bar-wrap {
+  flex: 1; height: 20px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.stat-bar {
+  height: 100%;
+  border-radius: 50px;
+  transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  from { left: -100%; }
+  to { left: 100%; }
+}
+
+.stat-life .stat-bar { background: linear-gradient(90deg, #ff6b6b, #ee5a24); }
+.stat-cold .stat-bar { background: linear-gradient(90deg, #74b9ff, #0984e3); }
+.stat-heat .stat-bar { background: linear-gradient(90deg, #fd79a8, #e84393); }
+.stat-hunger .stat-bar { background: linear-gradient(90deg, #fdcb6e, #e17055); }
+.stat-sleep .stat-bar { background: linear-gradient(90deg, #a29bfe, #6c5ce7); }
+
+.stat-val { font-weight: 800; font-size: 0.85rem; min-width: 32px; text-align: right; }
+
+/* Care buttons */
+.care-buttons {
+  display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  max-width: 400px;
+}
+
+.btn-care {
+  background: white;
+  border: 2px solid var(--yellow-light);
+  border-radius: 20px;
+  padding: 12px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  min-width: 72px;
+}
+.btn-care:hover { transform: scale(1.1) translateY(-3px); border-color: var(--yellow); background: var(--yellow-light); }
+.btn-care:active { transform: scale(0.93); }
+.btn-care span:first-child { font-size: 1.6rem; }
+
+/* Accessories panel */
+.acc-panel {
+  width: 100%; max-width: 400px;
+  background: white;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.acc-panel-title {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: var(--text-dark);
+}
+
+.acc-row { margin-bottom: 12px; }
+.acc-row-label {
+  font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: #999; margin-bottom: 8px;
+}
+
+.acc-options { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.acc-btn {
+  background: var(--pink-pale);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 8px 14px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.acc-btn:hover { transform: scale(1.15); border-color: var(--pink); }
+.acc-btn.active { border-color: var(--pink); background: var(--pink-light); }
+.acc-btn .acc-tooltip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%; transform: translateX(-50%);
+  background: var(--text-dark); color: white;
+  font-size: 0.65rem; font-family: 'Nunito', sans-serif;
+  padding: 3px 7px; border-radius: 6px;
+  white-space: nowrap; opacity: 0;
+  pointer-events: none; transition: opacity 0.15s;
+}
+.acc-btn:hover .acc-tooltip { opacity: 1; }
+
+/* ===== NIGHT MODE ===== */
+body.night-mode {
+  filter: none;
+}
+body.night-mode #screen-welcome,
+body.night-mode #screen-menu {
+  background: linear-gradient(160deg, #1a0030, #0d1a4a, #0a1a2e) !important;
+}
+body.night-mode .menu-card,
+body.night-mode .acc-panel {
+  background: rgba(255,255,255,0.07) !important;
+}
+body.night-mode .top-nav {
+  background: rgba(10,0,20,0.85) !important;
+}
+
+/* Fireflies */
+.firefly {
+  position: fixed;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #ffff00;
+  pointer-events: none;
+  z-index: 5000;
+  animation: fireflyAnim ease-in-out infinite;
+}
+
+@keyframes fireflyAnim {
+  0%,100% { opacity: 0; transform: translate(0,0); }
+  50% { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+}
+
+/* ===== ACHIEVEMENTS ===== */
+.achievement-toast {
+  position: fixed;
+  top: 20px; left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  color: white;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 14px 24px;
+  border-radius: 50px;
+  box-shadow: 0 8px 30px rgba(255,155,0,0.4);
+  z-index: 10000;
+  transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.achievement-toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== NIGHT TOGGLE ===== */
+.night-toggle {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  background: white;
+  border: 2px solid var(--pink-light);
+  border-radius: 50%;
+  width: 52px; height: 52px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+.night-toggle:hover { transform: scale(1.15) rotate(20deg); }
+
+/* ===== MAGIC STARS ===== */
+.magic-star {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  font-size: 1.2rem;
+  animation: starPop 1s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+@keyframes starPop {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  60% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0) rotate(360deg) translateY(-60px); opacity: 0; }
+}
+
+/* ===== CHICK CANVAS ANIMATIONS ===== */
+@keyframes chickDanceAnim {
+  0%,100% { transform: rotate(-8deg) scale(1); }
+  25% { transform: rotate(8deg) scale(1.08); }
+  50% { transform: rotate(-8deg) scale(0.96); }
+  75% { transform: rotate(8deg) scale(1.08); }
+}
+@keyframes chickSleepAnim {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(6px) rotate(3deg); }
+}
+@keyframes chickHappyAnim {
+  0%,100% { transform: scale(1) translateY(0); }
+  40% { transform: scale(1.18) translateY(-14px); }
+}
+@keyframes chickSadAnim {
+  0%,100% { transform: rotate(0) translateY(0); }
+  30% { transform: rotate(-4deg) translateY(3px); }
+  70% { transform: rotate(4deg) translateY(3px); }
+}
+
+.chick-dance #chick-canvas { animation: chickDanceAnim 0.6s ease-in-out infinite !important; }
+.chick-sleep #chick-canvas { animation: chickSleepAnim 1.5s ease-in-out infinite !important; }
+.chick-happy #chick-canvas { animation: chickHappyAnim 0.45s ease-in-out 3 !important; }
+.chick-sad #chick-canvas { animation: chickSadAnim 0.8s ease-in-out infinite !important; filter: grayscale(0.4) brightness(0.85) !important; }
+
+/* Section divider scroll indicator */
+.scroll-hint {
+  text-align: center;
+  padding: 12px;
+  color: var(--pink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .menu-card { max-width: 320px; flex: 1 1 100%; }
+  .bouquet-stage { width: 230px; height: 250px; }
+  .chick-body { font-size: 80px; }
+}
+
+@media (min-width: 1024px) {
+  .draw-container, .bouquet-wrap { max-width: 700px; }
+  .sub-section { padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Magic Canvas for particles -->
+<canvas id="magic-canvas"></canvas>
+
+<!-- Achievement Toast -->
+<div class="achievement-toast" id="achievement-toast">⭐ ¡Nuevo logro!</div>
+
+<!-- Night Mode Toggle -->
+<button class="night-toggle" id="night-toggle" title="Modo noche">🌙</button>
+
+<!-- ============================================================
+     SCREEN: WELCOME
+     ============================================================ -->
+<div id="screen-welcome" class="screen active">
+  <div class="welcome-bg" id="flower-bg"></div>
+  <div class="welcome-content">
+    <span class="welcome-emoji">🌸</span>
+    <h1 class="welcome-title">¡Bienvenida<br>Nahomy!</h1>
+    <p class="welcome-subtitle">Tu mundo mágico te espera ✨</p>
+    <button class="btn-magic btn-enter" onclick="showScreen('menu')">
+      🌈 Entrar a mi mundo
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: MAIN MENU
+     ============================================================ -->
+<div id="screen-menu" class="screen">
+  <div class="welcome-bg" id="menu-bg"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:30px;padding:40px 20px;min-height:100vh;justify-content:center">
+    <h1 class="menu-title">¿Qué quieres hacer hoy? 🎀</h1>
+    <div class="menu-cards">
+      <div class="menu-card card-flower" onclick="showScreen('flowers'); playTone('flower')">
+        <span class="card-emoji">🌸</span>
+        <div class="card-title">Mi Flor</div>
+        <p style="font-size:0.9rem;color:#999;position:relative;z-index:1">Dibuja, crea ramos y planta tu jardín</p>
+      </div>
+      <div class="menu-card card-chick" onclick="showScreen('chick'); playTone('chick')">
+        <span class="card-emoji card-chick-emoji">🐥</span>
+        <div class="card-title">Mi Animalito</div>
+        <p style="font-size:0.9rem;color:#999;position:relative;z-index:1">Cuida y personaliza tu pollito</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: FLOWERS
+     ============================================================ -->
+<div id="screen-flowers" class="screen">
+  <div class="top-nav">
+    <button class="btn-back" onclick="showScreen('menu')">← Volver</button>
+    <div class="nav-title">🌸 Mi Flor</div>
+  </div>
+  <div class="section-content">
+
+    <!-- SUB 1: DIBUJAR -->
+    <div class="sub-section">
+      <h2 class="sub-title">✏️ Dibujar Flores</h2>
+      <div class="draw-container">
+
+        <!-- Color Palette -->
+        <div class="color-palette" id="color-palette"></div>
+
+        <!-- Size -->
+        <div class="size-row">
+          🖌️ Grosor:
+          <input type="range" id="brush-size" min="2" max="30" value="6">
+          <span id="size-val">6</span>px
+        </div>
+
+        <!-- Guide flower selector -->
+        <div class="flower-guide-picker" id="flower-guide-picker"></div>
+
+        <!-- Canvas -->
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="draw-canvas" width="540" height="400"></canvas>
+          <canvas id="guide-canvas" width="540" height="400"></canvas>
+        </div>
+
+        <!-- Tools -->
+        <div class="draw-tools">
+          <button class="btn-tool" onclick="setTool('pen')">✏️ Lápiz</button>
+          <button class="btn-tool" onclick="setTool('eraser')">🧹 Borrar</button>
+          <button class="btn-tool" onclick="clearCanvas()">🔄 Reiniciar</button>
+          <button class="btn-tool" onclick="saveDrawing()">💾 Guardar</button>
+        </div>
+
+        <button class="btn-send-wa" onclick="sendToWhatsApp('draw')">
+          📲 Enviar al creador
+        </button>
+      </div>
+      <div class="scroll-hint">↓ Desliza para ver más ↓</div>
+    </div>
+
+    <!-- SUB 2: RAMO -->
+    <div class="sub-section">
+      <h2 class="sub-title">💐 Crear un Ramo</h2>
+      <div class="bouquet-wrap">
+        <canvas id="bouquet-canvas" width="320" height="360"></canvas>
+        <p style="font-size:0.9rem;color:#999;font-weight:600">Toca las flores para agregarlas al ramo:</p>
+        <div class="flower-picker" id="flower-picker"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+          <button class="btn-magic" style="background:linear-gradient(135deg,var(--lavender),var(--sky));color:white;min-width:160px;padding:14px 24px;font-size:1rem" onclick="show3DBouquet()">🌼 Ver en 3D</button>
+          <button class="btn-tool" onclick="clearBouquet()">🔄 Limpiar</button>
+          <button class="btn-send-wa" onclick="sendToWhatsApp('bouquet')">📲 Enviar</button>
+        </div>
+      </div>
+      <div class="scroll-hint">↓ Jardín mágico ↓</div>
+    </div>
+
+    <!-- SUB 3: JARDÍN -->
+    <div class="sub-section">
+      <h2 class="sub-title">🌻 Jardín Mágico</h2>
+      <div class="garden-wrap">
+        <div class="garden-scene" id="garden-scene">
+          <div class="garden-ground"></div>
+          <!-- Flowers added dynamically -->
+        </div>
+        <p style="font-size:0.9rem;color:#999;font-weight:600">¡Planta flores en tu jardín!</p>
+        <div class="flower-picker" id="garden-picker"></div>
+        <button class="btn-tool" onclick="clearGarden()">🔄 Limpiar jardín</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: 3D BOUQUET
+     ============================================================ -->
+<div id="screen-3d" class="screen" style="background:linear-gradient(160deg,#1a0a2e,#2d0a4e,#0a1a3e);align-items:center;justify-content:center;overflow:hidden">
+  <!-- Estrellas de fondo -->
+  <div id="stars-bg" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+
+  <!-- Escena 3D con perspectiva CSS -->
+  <div id="scene3d-wrap" style="perspective:900px;display:flex;align-items:center;justify-content:center;flex:1;width:100%">
+    <div id="bouquet3d-stage" style="transform-style:preserve-3d;cursor:grab;user-select:none;touch-action:none">
+      <!-- El canvas del ramo se clona aquí dinámicamente -->
+      <canvas id="bouquet3d-canvas" style="border-radius:20px;box-shadow:0 0 60px rgba(255,110,180,0.4),0 0 120px rgba(192,132,252,0.2);display:block"></canvas>
+    </div>
+  </div>
+
+  <div style="position:absolute;top:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.75);font-family:'Baloo 2',cursive;font-size:1rem;font-weight:700;text-align:center;pointer-events:none;white-space:nowrap">
+    ✨ Arrastra para girar · Pellizca para zoom ✨
+  </div>
+
+  <div style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:10">
+    <button class="btn-magic" style="background:rgba(255,255,255,0.12);color:white;backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,0.25);padding:12px 22px;min-width:110px;font-size:0.95rem" onclick="showScreen('flowers')">← Volver</button>
+    <button class="btn-send-wa" onclick="sendToWhatsApp('3d')">📲 Enviar</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: CHICK
+     ============================================================ -->
+<div id="screen-chick" class="screen">
+  <div class="top-nav">
+    <button class="btn-back" onclick="showScreen('menu')">← Volver</button>
+    <div class="nav-title">🐥 Mi Animalito</div>
+  </div>
+  <div class="chick-content">
+
+    <!-- Chick Stage -->
+    <div class="chick-stage" id="chick-stage">
+      <canvas id="chick-canvas" width="200" height="220" onclick="petChick()"></canvas>
+      <span class="chick-mood" id="chick-mood">😊</span>
+    </div>
+    <div id="chick-msg" style="font-family:'Baloo 2',cursive;font-weight:700;font-size:1rem;color:var(--text-dark);text-align:center;min-height:24px;transition:all 0.3s">¡Hola! Soy tu pollito 🐣</div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="stats-grid"></div>
+
+    <!-- Care Buttons -->
+    <div class="care-buttons">
+      <button class="btn-care" onclick="careAction('feed')"><span>🍗</span><span>Comer</span></button>
+      <button class="btn-care" onclick="careAction('sleep')"><span>🛏️</span><span>Dormir</span></button>
+      <button class="btn-care" onclick="careAction('warm')"><span>🧥</span><span>Abrigar</span></button>
+      <button class="btn-care" onclick="careAction('cool')"><span>💧</span><span>Refrescar</span></button>
+      <button class="btn-care" onclick="careAction('play')"><span>🎈</span><span>Jugar</span></button>
+    </div>
+
+    <!-- Accessories -->
+    <div class="acc-panel">
+      <div class="acc-panel-title">👗 Accesorios</div>
+
+      <div class="acc-row">
+        <div class="acc-row-label">🎩 Sombreros</div>
+        <div class="acc-options" id="hats-options"></div>
+      </div>
+
+      <div class="acc-row">
+        <div class="acc-row-label">😎 Lentes</div>
+        <div class="acc-options" id="glasses-options"></div>
+      </div>
+
+      <div class="acc-row">
+        <div class="acc-row-label">👕 Camisas</div>
+        <div class="acc-options" id="shirts-options"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+// ========================================
+// GLOBAL STATE
+// ========================================
+const state = {
+  currentScreen: 'welcome',
+  nightMode: false,
+  drawTool: 'pen',
+  drawColor: '#FF6EB4',
+  drawSize: 6,
+  isDrawing: false,
+  lastX: 0, lastY: 0,
+  currentGuide: null,
+  bouquetFlowers: [],
+  gardenFlowers: [],
+  chickStats: { life:85, cold:60, heat:50, hunger:70, sleep:75 },
+  chickMood: 'happy',
+  chickHat: null,
+  chickGlasses: null,
+  chickShirt: null,
+  touchCount: 0,
+  achievements: new Set(JSON.parse(localStorage.getItem('nahomy-achievements') || '[]')),
+  tapHistory: [],
+};
+
+// ========================================
+// DATA
+// ========================================
+const FLOWERS = [
+  {name:'Rosa', emoji:'🌹'},
+  {name:'Tulipa', emoji:'🌷'},
+  {name:'Lirio', emoji:'🌼'},
+  {name:'Margarita', emoji:'🌻'},
+  {name:'Girasol', emoji:'🌻'},
+  {name:'Orquídea', emoji:'🌺'},
+  {name:'Clavel', emoji:'💮'},
+  {name:'Hortensia', emoji:'🏵️'},
+  {name:'Lavanda', emoji:'💜'},
+  {name:'Peonía', emoji:'🌸'},
+];
+
+const COLORS = ['#FF6EB4','#FF9F43','#FFD93D','#6BCFB2','#60C8F5','#C084FC','#EE5A24','#2ECC71','#E84393','#3D1F5A','#FFFFFF','#1a1a2e'];
+
+const HATS = [{emoji:'🎩',label:'Top Hat'},{emoji:'👒',label:'Sombrero'},{emoji:'🎓',label:'Birrete'}];
+const GLASSES = [{emoji:'😎',label:'Cool'},{emoji:'🤓',label:'Geek'},{emoji:'🕶️',label:'Oscuro'}];
+const SHIRTS = [{emoji:'👕',label:'Casual'},{emoji:'🎽',label:'Sport'}];
+
+// Guide paths (simplified SVG-style for canvas)
+const FLOWER_GUIDES = {
+  'Rosa': [[260,200],[260,160],[240,140],[220,150],[230,170],[210,155],[200,165],[220,180],[200,175],[205,190],[220,195],[215,210],[230,215],[240,205],[255,220],[265,215],[275,205],[290,215],[295,200],[285,185],[295,175],[280,168],[275,155],[265,160],[260,160]],
+  'Tulipa': [[260,220],[250,200],[235,175],[230,150],[240,130],[260,120],[280,130],[290,150],[285,175],[270,200],[260,220]],
+  'Margarita': [[260,200],[260,150],[240,130],[260,150],[280,130],[260,150],[270,170],[290,165],[270,170],[285,185],[270,170],[260,190],[260,200]],
+  'Girasol': [[260,200],[260,140],[250,120],[260,140],[270,120],[260,140],[285,135],[260,140],[285,155],[260,140],[280,170],[260,140],[255,175],[260,200]],
+  'Lirio': [[260,220],[255,180],[240,155],[235,130],[250,110],[260,100],[270,110],[285,130],[280,155],[265,180],[260,220]],
+};
+
+// ========================================
+// SCREEN MANAGEMENT
+// ========================================
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + name);
+  if (el) el.classList.add('active');
+  state.currentScreen = name;
+
+  if (name === 'flowers') initFlowersSection();
+  if (name === 'chick') initChickSection();
+  if (name === 'welcome' || name === 'menu') spawnFloatingFlowers();
+  if (name === '3d') init3D();
+
+  // scroll to top
+  const sc = el?.querySelector('.section-content');
+  if (sc) sc.scrollTop = 0;
+}
+
+// ========================================
+// FLOATING FLOWERS BG
+// ========================================
+function spawnFloatingFlowers() {
+  const bgId = state.currentScreen === 'menu' ? 'menu-bg' : 'flower-bg';
+  const bg = document.getElementById(bgId);
+  if (!bg) return;
+  bg.innerHTML = '';
+  const flowers = ['🌸','🌺','🌼','🌻','🌷','💐','🌹','🍀','✨','⭐'];
+  for (let i = 0; i < 18; i++) {
+    const f = document.createElement('div');
+    f.className = 'float-flower';
+    f.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+    f.style.left = Math.random() * 100 + '%';
+    f.style.animationDuration = (6 + Math.random() * 10) + 's';
+    f.style.animationDelay = (Math.random() * 8) + 's';
+    f.style.fontSize = (1.5 + Math.random() * 2) + 'rem';
+    bg.appendChild(f);
+  }
+}
+
+// ========================================
+// MAGIC PARTICLES CANVAS
+// ========================================
+const mgCanvas = document.getElementById('magic-canvas');
+const mgCtx = mgCanvas.getContext('2d');
+let particles = [];
+
+function resizeMagicCanvas() {
+  mgCanvas.width = window.innerWidth;
+  mgCanvas.height = window.innerHeight;
+}
+resizeMagicCanvas();
+window.addEventListener('resize', resizeMagicCanvas);
+
+class Particle {
+  constructor(x, y, color) {
+    this.x = x; this.y = y;
+    this.vx = (Math.random() - 0.5) * 4;
+    this.vy = (Math.random() - 0.5) * 4 - 2;
+    this.alpha = 1;
+    this.radius = Math.random() * 5 + 2;
+    this.color = color || `hsl(${Math.random()*360},90%,65%)`;
+    this.life = 1;
+    this.decay = 0.015 + Math.random() * 0.02;
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    this.vy += 0.08;
+    this.life -= this.decay;
+    this.alpha = this.life;
+  }
+  draw() {
+    mgCtx.save();
+    mgCtx.globalAlpha = Math.max(0, this.alpha);
+    mgCtx.beginPath();
+    mgCtx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+    mgCtx.fillStyle = this.color;
+    mgCtx.fill();
+    mgCtx.restore();
+  }
+}
+
+function burst(x, y, count = 12, color) {
+  for (let i = 0; i < count; i++) particles.push(new Particle(x, y, color));
+}
+
+function animateParticles() {
+  mgCtx.clearRect(0, 0, mgCanvas.width, mgCanvas.height);
+  particles = particles.filter(p => p.life > 0);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// Touch/click particles
+document.addEventListener('click', e => {
+  burst(e.clientX, e.clientY, 8);
+  spawnMagicStars(e.clientX, e.clientY);
+  state.touchCount++;
+  if (state.touchCount % 5 === 0) showModeNight();
+});
+
+document.addEventListener('touchstart', e => {
+  if (state.currentScreen === 'welcome' || state.currentScreen === 'menu') {
+    const t = e.touches[0];
+    burst(t.clientX, t.clientY, 6);
+  }
+}, {passive: true});
+
+function spawnMagicStars(x, y) {
+  const stars = ['⭐','✨','💫','🌟'];
+  for (let i = 0; i < 3; i++) {
+    const s = document.createElement('div');
+    s.className = 'magic-star';
+    s.textContent = stars[Math.floor(Math.random() * stars.length)];
+    s.style.left = (x + (Math.random()-0.5)*60) + 'px';
+    s.style.top = (y + (Math.random()-0.5)*60) + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1000);
+  }
+}
+
+// ========================================
+// NIGHT MODE
+// ========================================
+let nightModeCount = 0;
+function showModeNight() {
+  nightModeCount++;
+  if (nightModeCount === 3) toggleNightMode();
+}
+
+function toggleNightMode() {
+  state.nightMode = !state.nightMode;
+  document.body.classList.toggle('night-mode', state.nightMode);
+  document.getElementById('night-toggle').textContent = state.nightMode ? '☀️' : '🌙';
+  if (state.nightMode) spawnFireflies(); else removeFireflies();
+}
+
+document.getElementById('night-toggle').addEventListener('click', () => {
+  toggleNightMode();
+  nightModeCount = 0;
+});
+
+function spawnFireflies() {
+  removeFireflies();
+  for (let i = 0; i < 15; i++) {
+    const f = document.createElement('div');
+    f.className = 'firefly';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.top = Math.random() * 100 + 'vh';
+    f.style.setProperty('--dx', (Math.random()-0.5)*100 + 'px');
+    f.style.setProperty('--dy', (Math.random()-0.5)*100 + 'px');
+    f.style.animationDuration = (2 + Math.random()*3) + 's';
+    f.style.animationDelay = Math.random()*2 + 's';
+    document.body.appendChild(f);
+  }
+}
+function removeFireflies() {
+  document.querySelectorAll('.firefly').forEach(f => f.remove());
+}
+
+// ========================================
+// ACHIEVEMENTS
+// ========================================
+function unlock(id, label) {
+  if (state.achievements.has(id)) return;
+  state.achievements.add(id);
+  localStorage.setItem('nahomy-achievements', JSON.stringify([...state.achievements]));
+  const t = document.getElementById('achievement-toast');
+  t.textContent = '⭐ ¡Logro desbloqueado! ' + label;
+  t.classList.add('show');
+  burst(window.innerWidth/2, 60, 20);
+  playTone('achievement');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ========================================
+// AUDIO (Web Audio API)
+// ========================================
+let audioCtx;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playTone(type) {
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    const tones = {
+      flower: [523.25, 659.25, 783.99],
+      chick: [440, 550, 660],
+      achievement: [523, 659, 784, 1047],
+      care: [392, 523],
+      magic: [659, 784, 1047],
+    };
+
+    const notes = tones[type] || tones.flower;
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+
+    notes.forEach((freq, i) => {
+      const o2 = ctx.createOscillator();
+      const g2 = ctx.createGain();
+      o2.connect(g2); g2.connect(ctx.destination);
+      o2.frequency.value = freq;
+      o2.type = 'sine';
+      g2.gain.setValueAtTime(0, ctx.currentTime + i * 0.12);
+      g2.gain.linearRampToValueAtTime(0.1, ctx.currentTime + i * 0.12 + 0.05);
+      g2.gain.linearRampToValueAtTime(0, ctx.currentTime + i * 0.12 + 0.25);
+      o2.start(ctx.currentTime + i * 0.12);
+      o2.stop(ctx.currentTime + i * 0.12 + 0.3);
+    });
+  } catch(e) {}
+}
+
+// ========================================
+// DRAW SECTION
+// ========================================
+function initFlowersSection() {
+  buildColorPalette();
+  buildFlowerGuidePicker();
+  buildFlowerPickers();
+  buildGardenPickers();
+  initDrawCanvas();
+  initBouquetCanvas();
+  spawnGardenAnimals();
+}
+
+function buildColorPalette() {
+  const el = document.getElementById('color-palette');
+  if (el.children.length > 0) return;
+  COLORS.forEach(c => {
+    const d = document.createElement('div');
+    d.className = 'color-dot' + (c === state.drawColor ? ' active' : '');
+    d.style.background = c;
+    if (c === '#FFFFFF') d.style.border = '3px solid #ddd';
+    d.addEventListener('click', () => {
+      document.querySelectorAll('.color-dot').forEach(x => x.classList.remove('active'));
+      d.classList.add('active');
+      state.drawColor = c;
+      state.drawTool = 'pen';
+    });
+    el.appendChild(d);
+  });
+}
+
+function buildFlowerGuidePicker() {
+  const el = document.getElementById('flower-guide-picker');
+  if (el.children.length > 0) return;
+  FLOWERS.forEach(f => {
+    const b = document.createElement('button');
+    b.className = 'flower-guide-btn';
+    b.innerHTML = f.emoji + ' ' + f.name;
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.flower-guide-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      showGuide(f.name);
+    });
+    el.appendChild(b);
+  });
+}
+
+function buildFlowerPickers() {
+  const el = document.getElementById('flower-picker');
+  if (el.children.length > 0) return;
+  FLOWERS.forEach(f => {
+    const b = document.createElement('button');
+    b.className = 'flower-pick-btn';
+    b.innerHTML = `${f.emoji}<span class="tooltip">${f.name}</span>`;
+    b.addEventListener('click', () => {
+      addFlowerToBouquet(f.emoji);
+      burst(b.getBoundingClientRect().left + 20, b.getBoundingClientRect().top + 20, 10, '#FFD93D');
+      playTone('flower');
+    });
+    el.appendChild(b);
+  });
+}
+
+function buildGardenPickers() {
+  const el = document.getElementById('garden-picker');
+  if (el.children.length > 0) return;
+  FLOWERS.forEach(f => {
+    const b = document.createElement('button');
+    b.className = 'flower-pick-btn';
+    b.innerHTML = `${f.emoji}<span class="tooltip">${f.name}</span>`;
+    b.addEventListener('click', () => {
+      plantFlower(f.emoji);
+      playTone('flower');
+    });
+    el.appendChild(b);
+  });
+}
+
+// Draw Canvas
+let drawCanvas, drawCtx, guideCanvas, guideCtx;
+
+function initDrawCanvas() {
+  if (drawCanvas) return;
+  drawCanvas = document.getElementById('draw-canvas');
+  drawCtx = drawCanvas.getContext('2d');
+  guideCanvas = document.getElementById('guide-canvas');
+  guideCtx = guideCanvas.getContext('2d');
+
+  // Resize to container
+  const wrap = document.getElementById('canvas-wrap');
+  function resizeDrawCanvas() {
+    const w = Math.min(wrap.clientWidth, 540);
+    const h = Math.round(w * 0.74);
+    drawCanvas.width = w; drawCanvas.height = h;
+    guideCanvas.width = w; guideCanvas.height = h;
+    drawCanvas.style.width = w + 'px'; drawCanvas.style.height = h + 'px';
+    guideCanvas.style.width = w + 'px'; guideCanvas.style.height = h + 'px';
+  }
+  resizeDrawCanvas();
+  window.addEventListener('resize', resizeDrawCanvas);
+
+  // White background
+  drawCtx.fillStyle = 'white';
+  drawCtx.fillRect(0, 0, drawCanvas.width, drawCanvas.height);
+
+  // Brush size control
+  const sizeInput = document.getElementById('brush-size');
+  const sizeVal = document.getElementById('size-val');
+  sizeInput.addEventListener('input', () => {
+    state.drawSize = parseInt(sizeInput.value);
+    sizeVal.textContent = sizeInput.value;
+  });
+
+  // Mouse events
+  drawCanvas.addEventListener('mousedown', startDraw);
+  drawCanvas.addEventListener('mousemove', doDraw);
+  drawCanvas.addEventListener('mouseup', stopDraw);
+  drawCanvas.addEventListener('mouseleave', stopDraw);
+
+  // Touch events
+  drawCanvas.addEventListener('touchstart', e => { e.preventDefault(); const t = e.touches[0]; startDraw(toCanvasCoords(t, drawCanvas)); }, {passive:false});
+  drawCanvas.addEventListener('touchmove', e => { e.preventDefault(); const t = e.touches[0]; doDraw(toCanvasCoords(t, drawCanvas)); }, {passive:false});
+  drawCanvas.addEventListener('touchend', stopDraw, {passive:false});
+}
+
+function toCanvasCoords(touch, canvas) {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  return { clientX: (touch.clientX - rect.left) * scaleX, clientY: (touch.clientY - rect.top) * scaleY };
+}
+
+function getPos(e, canvas) {
+  if (e.clientX !== undefined) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    return { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
+  }
+  return { x: e.clientX, y: e.clientY };
+}
+
+function startDraw(e) {
+  state.isDrawing = true;
+  const pos = getPos(e, drawCanvas);
+  state.lastX = pos.x; state.lastY = pos.y;
+  drawCtx.beginPath();
+  drawCtx.arc(pos.x, pos.y, state.drawSize/2, 0, Math.PI*2);
+  drawCtx.fillStyle = state.drawTool === 'eraser' ? 'white' : state.drawColor;
+  drawCtx.fill();
+}
+
+function doDraw(e) {
+  if (!state.isDrawing) return;
+  const pos = getPos(e, drawCanvas);
+  drawCtx.beginPath();
+  drawCtx.moveTo(state.lastX, state.lastY);
+  drawCtx.lineTo(pos.x, pos.y);
+  drawCtx.strokeStyle = state.drawTool === 'eraser' ? 'white' : state.drawColor;
+  drawCtx.lineWidth = state.drawTool === 'eraser' ? state.drawSize * 2 : state.drawSize;
+  drawCtx.lineCap = 'round';
+  drawCtx.lineJoin = 'round';
+  drawCtx.stroke();
+  state.lastX = pos.x; state.lastY = pos.y;
+}
+
+function stopDraw() {
+  if (state.isDrawing) {
+    state.isDrawing = false;
+    unlock('first-flower', '🌸 ¡Primera flor dibujada!');
+  }
+}
+
+function setTool(t) { state.drawTool = t; }
+function clearCanvas() {
+  if (!drawCtx) return;
+  drawCtx.fillStyle = 'white';
+  drawCtx.fillRect(0, 0, drawCanvas.width, drawCanvas.height);
+  guideCtx.clearRect(0, 0, guideCanvas.width, guideCanvas.height);
+  document.querySelectorAll('.flower-guide-btn').forEach(x => x.classList.remove('active'));
+  state.currentGuide = null;
+}
+
+function saveDrawing() {
+  if (!drawCanvas) return;
+  const link = document.createElement('a');
+  link.download = 'nahomy-flor.png';
+  link.href = drawCanvas.toDataURL();
+  link.click();
+  burst(window.innerWidth/2, window.innerHeight/2, 20, '#FFD93D');
+  playTone('magic');
+}
+
+function showGuide(name) {
+  if (!guideCtx) return;
+  guideCtx.clearRect(0, 0, guideCanvas.width, guideCanvas.height);
+  const points = FLOWER_GUIDES[name];
+  if (!points) {
+    // fallback: draw emoji as guide
+    guideCtx.font = `${guideCanvas.height * 0.6}px serif`;
+    guideCtx.textAlign = 'center';
+    guideCtx.textBaseline = 'middle';
+    guideCtx.fillStyle = 'rgba(200,100,180,0.3)';
+    const fl = FLOWERS.find(f => f.name === name);
+    if (fl) guideCtx.fillText(fl.emoji, guideCanvas.width/2, guideCanvas.height/2);
+    return;
+  }
+  guideCtx.strokeStyle = 'rgba(200,100,180,0.5)';
+  guideCtx.lineWidth = 3;
+  guideCtx.setLineDash([8, 5]);
+  guideCtx.beginPath();
+  points.forEach((p, i) => {
+    const sx = (p[0] / 520) * guideCanvas.width;
+    const sy = (p[1] / 400) * guideCanvas.height;
+    if (i === 0) guideCtx.moveTo(sx, sy);
+    else guideCtx.lineTo(sx, sy);
+  });
+  guideCtx.stroke();
+  guideCtx.setLineDash([]);
+  state.currentGuide = name;
+}
+
+// ========================================
+// BOUQUET - CANVAS DRAWN
+// ========================================
+let bouquetCanvas, bouquetCtx;
+let bouquetFlowerList = []; // { emoji, stemAngle, stemLen, swayOffset, scale }
+let bouquetAnimFrame;
+let bouquetTime = 0;
+
+function initBouquetCanvas() {
+  bouquetCanvas = document.getElementById('bouquet-canvas');
+  if (!bouquetCanvas) return;
+  bouquetCtx = bouquetCanvas.getContext('2d');
+
+  // Responsive sizing
+  const wrap = bouquetCanvas.parentElement;
+  const maxW = Math.min(wrap.clientWidth - 8, 340);
+  bouquetCanvas.width = maxW;
+  bouquetCanvas.height = Math.round(maxW * 1.15);
+
+  drawBouquet();
+  if (bouquetAnimFrame) cancelAnimationFrame(bouquetAnimFrame);
+  animateBouquet();
+}
+
+function animateBouquet() {
+  bouquetTime += 0.018;
+  drawBouquet();
+  bouquetAnimFrame = requestAnimationFrame(animateBouquet);
+}
+
+function drawBouquet() {
+  if (!bouquetCtx) return;
+  const W = bouquetCanvas.width, H = bouquetCanvas.height;
+  bouquetCtx.clearRect(0, 0, W, H);
+
+  // Background glow
+  const grd = bouquetCtx.createRadialGradient(W/2, H*0.55, 20, W/2, H*0.55, W*0.7);
+  grd.addColorStop(0, 'rgba(255,240,250,0.9)');
+  grd.addColorStop(1, 'rgba(255,250,235,0.0)');
+  bouquetCtx.fillStyle = grd;
+  bouquetCtx.fillRect(0, 0, W, H);
+
+  const cx = W / 2;
+  const vaseY = H * 0.72; // top of vase opening
+  const vaseH = H * 0.28;
+  const vaseW = W * 0.38;
+
+  // === Draw stems first (behind vase) ===
+  bouquetFlowerList.forEach((fl, i) => {
+    const sway = Math.sin(bouquetTime + fl.swayOffset) * 4;
+    const angle = fl.stemAngle + sway * 0.02;
+    const len = fl.stemLen;
+    const stemX = cx + fl.baseX;
+    const headX = stemX + Math.sin(angle) * len;
+    const headY = vaseY - Math.cos(angle) * len;
+
+    // Stem
+    bouquetCtx.save();
+    bouquetCtx.strokeStyle = `hsl(${120 + i * 8},55%,${38 + i % 3 * 5}%)`;
+    bouquetCtx.lineWidth = 3.5;
+    bouquetCtx.lineCap = 'round';
+    bouquetCtx.beginPath();
+    // Curved stem with slight S-curve
+    const cpX = stemX + Math.sin(angle) * len * 0.5 + sway;
+    const cpY = vaseY - Math.cos(angle) * len * 0.5;
+    bouquetCtx.moveTo(stemX, vaseY);
+    bouquetCtx.quadraticCurveTo(cpX, cpY, headX, headY);
+    bouquetCtx.stroke();
+
+    // Small leaf on stem
+    const leafX = stemX + Math.sin(angle) * len * 0.55 + sway * 0.5;
+    const leafY = vaseY - Math.cos(angle) * len * 0.55;
+    bouquetCtx.save();
+    bouquetCtx.translate(leafX, leafY);
+    bouquetCtx.rotate(angle + (i%2===0 ? 0.7 : -0.7));
+    bouquetCtx.fillStyle = `hsl(${118 + i*5},60%,42%)`;
+    bouquetCtx.beginPath();
+    bouquetCtx.ellipse(0, 0, 10, 5, 0, 0, Math.PI*2);
+    bouquetCtx.fill();
+    bouquetCtx.restore();
+
+    fl._headX = headX;
+    fl._headY = headY;
+    fl._sway = sway;
+    fl._angle = angle;
+    bouquetCtx.restore();
+  });
+
+  // === Draw VASE (over stems) ===
+  drawVase(cx, vaseY, vaseW, vaseH, W, H);
+
+  // === Draw flower heads (above vase, above stems) ===
+  bouquetFlowerList.forEach((fl, i) => {
+    if (fl._headY === undefined) return;
+    const sway = fl._sway || 0;
+    bouquetCtx.save();
+    bouquetCtx.translate(fl._headX + sway * 0.3, fl._headY + Math.sin(bouquetTime * 1.3 + fl.swayOffset) * 2);
+    bouquetCtx.font = `${Math.round(fl.scale * 38)}px serif`;
+    bouquetCtx.textAlign = 'center';
+    bouquetCtx.textBaseline = 'middle';
+    bouquetCtx.fillText(fl.emoji, 0, 0);
+    bouquetCtx.restore();
+  });
+
+  // Empty state
+  if (bouquetFlowerList.length === 0) {
+    bouquetCtx.save();
+    bouquetCtx.textAlign = 'center';
+    bouquetCtx.font = `bold ${Math.round(W * 0.038)}px Nunito, sans-serif`;
+    bouquetCtx.fillStyle = 'rgba(180,120,160,0.55)';
+    bouquetCtx.fillText('¡Agrega flores al ramo! 🌸', cx, vaseY - W * 0.18);
+    bouquetCtx.restore();
+  }
+}
+
+function drawVase(cx, vy, vw, vh, W, H) {
+  const ctx = bouquetCtx;
+  const vbottom = vy + vh;
+
+  // Shadow
+  ctx.save();
+  ctx.fillStyle = 'rgba(200,150,180,0.13)';
+  ctx.beginPath();
+  ctx.ellipse(cx, vbottom + 8, vw * 0.55, 10, 0, 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+
+  // Vase body shape
+  ctx.save();
+  ctx.beginPath();
+  // Neck top (opening)
+  const neckW = vw * 0.55;
+  ctx.moveTo(cx - neckW, vy);
+  // Belly curves out
+  ctx.bezierCurveTo(cx - neckW - 18, vy + vh*0.3, cx - vw - 10, vy + vh*0.5, cx - vw * 0.75, vbottom - vh*0.08);
+  // Flat bottom
+  ctx.quadraticCurveTo(cx, vbottom + vh*0.04, cx + vw * 0.75, vbottom - vh*0.08);
+  // Right side up
+  ctx.bezierCurveTo(cx + vw + 10, vy + vh*0.5, cx + neckW + 18, vy + vh*0.3, cx + neckW, vy);
+  ctx.closePath();
+
+  // Vase gradient fill
+  const vGrd = ctx.createLinearGradient(cx - vw, vy, cx + vw, vbottom);
+  vGrd.addColorStop(0, '#e8b4d4');
+  vGrd.addColorStop(0.3, '#f5cfe6');
+  vGrd.addColorStop(0.6, '#fce8f5');
+  vGrd.addColorStop(1, '#d4a0c4');
+  ctx.fillStyle = vGrd;
+  ctx.fill();
+
+  // Vase stroke
+  ctx.strokeStyle = '#c090b8';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.restore();
+
+  // Shine highlight
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(cx - vw*0.2, vy + vh*0.3, vw*0.1, vh*0.22, -0.3, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.fill();
+  ctx.restore();
+
+  // Vase neck / opening rim
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(cx, vy, neckW, neckW * 0.2, 0, 0, Math.PI*2);
+  const rimGrd = ctx.createLinearGradient(cx - neckW, vy, cx + neckW, vy);
+  rimGrd.addColorStop(0, '#c888b8');
+  rimGrd.addColorStop(0.5, '#f0c0e0');
+  rimGrd.addColorStop(1, '#c888b8');
+  ctx.fillStyle = rimGrd;
+  ctx.fill();
+  ctx.strokeStyle = '#b87aaa';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+
+  // Decorative dots on vase
+  const dots = [
+    {ox: -vw*0.3, oy: vh*0.45, r: 5, c: 'rgba(255,180,220,0.7)'},
+    {ox: 0,       oy: vh*0.55, r: 4, c: 'rgba(255,200,230,0.6)'},
+    {ox:  vw*0.3, oy: vh*0.42, r: 5, c: 'rgba(255,180,220,0.7)'},
+  ];
+  dots.forEach(d => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx + d.ox, vy + d.oy, d.r, 0, Math.PI*2);
+    ctx.fillStyle = d.c;
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Water reflection at top inside vase
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(cx, vy + 2, neckW * 0.82, neckW * 0.12, 0, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(150,210,255,0.25)';
+  ctx.fill();
+  ctx.restore();
+}
+
+function addFlowerToBouquet(emoji) {
+  const count = bouquetFlowerList.length;
+  // Distribute stems: center first, then fan out left/right
+  const fanAngles = [0, -0.22, 0.22, -0.44, 0.44, -0.66, 0.66, -0.18, 0.18, -0.55];
+  const baseXs = [0, -8, 8, -16, 16, -6, 6, -20, 20, -12];
+  const angle = fanAngles[count % fanAngles.length];
+  const baseX = baseXs[count % baseXs.length];
+  const len = 100 + Math.random() * 50 + count * 4;
+
+  bouquetFlowerList.push({
+    emoji,
+    stemAngle: angle,
+    stemLen: Math.min(len, 175),
+    swayOffset: Math.random() * Math.PI * 2,
+    scale: 0.85 + Math.random() * 0.3,
+    baseX,
+    _headX: 0, _headY: 0, _sway: 0
+  });
+
+  if (bouquetFlowerList.length === 1) unlock('first-bouquet', '💐 ¡Primer ramo creado!');
+  if (bouquetFlowerList.length >= 5) unlock('big-bouquet', '🌼 ¡Ramo hermoso!');
+}
+
+function clearBouquet() {
+  bouquetFlowerList = [];
+}
+
+// ========================================
+// VISTA 3D — CSS perspective + canvas clone
+// ========================================
+let rot3dY = 0, rot3dX = 0;
+let drag3dActive = false, drag3dPrev = {x:0, y:0};
+let zoom3d = 1;
+let anim3dFrame;
+
+function show3DBouquet() {
+  showScreen('3d');
+}
+
+function init3D() {
+  // Spawn star background
+  const starsEl = document.getElementById('stars-bg');
+  if (starsEl && starsEl.children.length === 0) {
+    for (let i = 0; i < 120; i++) {
+      const s = document.createElement('div');
+      s.style.cssText = `position:absolute;border-radius:50%;background:white;
+        width:${1+Math.random()*2.5}px;height:${1+Math.random()*2.5}px;
+        left:${Math.random()*100}%;top:${Math.random()*100}%;
+        opacity:${0.3+Math.random()*0.7};
+        animation:starTwinkle ${1.5+Math.random()*3}s ease-in-out infinite;
+        animation-delay:${Math.random()*3}s`;
+      starsEl.appendChild(s);
+    }
+    // Add twinkle keyframe if not present
+    if (!document.getElementById('twinkle-style')) {
+      const st = document.createElement('style');
+      st.id = 'twinkle-style';
+      st.textContent = `@keyframes starTwinkle{0%,100%{opacity:0.2;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}`;
+      document.head.appendChild(st);
+    }
+  }
+
+  // Copy the bouquet canvas content into the 3D canvas
+  const src = document.getElementById('bouquet-canvas');
+  const dst = document.getElementById('bouquet3d-canvas');
+  if (!src || !dst) return;
+
+  // If bouquet hasn't been initialized yet, draw it now
+  if (!bouquetCtx) initBouquetCanvas();
+
+  // Size the 3D canvas the same as the source
+  const size = Math.min(window.innerWidth * 0.85, window.innerHeight * 0.72, 380);
+  dst.width = src.width || 320;
+  dst.height = src.height || 368;
+  dst.style.width = size + 'px';
+  dst.style.height = Math.round(size * (dst.height / dst.width)) + 'px';
+
+  // Draw current bouquet into 3D canvas and keep it synced
+  function syncCanvas() {
+    if (state.currentScreen !== '3d') return;
+    // Redraw bouquet into bouquet-canvas then copy to 3D canvas
+    drawBouquet();
+    const dstCtx = dst.getContext('2d');
+    dstCtx.clearRect(0, 0, dst.width, dst.height);
+    dstCtx.drawImage(src, 0, 0);
+    requestAnimationFrame(syncCanvas);
+  }
+  syncCanvas();
+
+  // CSS 3D rotation state
+  rot3dY = 0; rot3dX = 0; zoom3d = 1;
+  const stage = document.getElementById('bouquet3d-stage');
+
+  // Auto-spin + user drag
+  if (anim3dFrame) cancelAnimationFrame(anim3dFrame);
+  let autoSpin = true;
+
+  function animate3dLoop() {
+    if (state.currentScreen !== '3d') { cancelAnimationFrame(anim3dFrame); return; }
+    if (autoSpin && !drag3dActive) rot3dY += 0.4;
+    stage.style.transform = `rotateX(${rot3dX}deg) rotateY(${rot3dY}deg) scale(${zoom3d})`;
+    anim3dFrame = requestAnimationFrame(animate3dLoop);
+  }
+  animate3dLoop();
+
+  // Mouse drag
+  stage.onmousedown = e => { drag3dActive = true; autoSpin = false; drag3dPrev = {x:e.clientX, y:e.clientY}; stage.style.cursor='grabbing'; };
+  window.onmousemove = e => {
+    if (!drag3dActive || state.currentScreen !== '3d') return;
+    rot3dY += (e.clientX - drag3dPrev.x) * 0.5;
+    rot3dX -= (e.clientY - drag3dPrev.y) * 0.3;
+    rot3dX = Math.max(-45, Math.min(45, rot3dX));
+    drag3dPrev = {x:e.clientX, y:e.clientY};
+  };
+  window.onmouseup = () => { drag3dActive = false; stage.style.cursor='grab'; };
+
+  // Touch drag
+  let lastTouchDist = null;
+  stage.ontouchstart = e => {
+    autoSpin = false;
+    if (e.touches.length === 1) { drag3dActive = true; drag3dPrev = {x:e.touches[0].clientX, y:e.touches[0].clientY}; }
+    if (e.touches.length === 2) { drag3dActive = false; lastTouchDist = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); }
+  };
+  stage.ontouchmove = e => {
+    e.preventDefault();
+    if (e.touches.length === 1 && drag3dActive) {
+      rot3dY += (e.touches[0].clientX - drag3dPrev.x) * 0.5;
+      rot3dX -= (e.touches[0].clientY - drag3dPrev.y) * 0.3;
+      rot3dX = Math.max(-45, Math.min(45, rot3dX));
+      drag3dPrev = {x:e.touches[0].clientX, y:e.touches[0].clientY};
+    }
+    if (e.touches.length === 2 && lastTouchDist) {
+      const d = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
+      zoom3d *= d / lastTouchDist;
+      zoom3d = Math.max(0.5, Math.min(2.5, zoom3d));
+      lastTouchDist = d;
+    }
+  };
+  stage.ontouchend = () => { drag3dActive = false; lastTouchDist = null; };
+
+  // Wheel zoom
+  stage.onwheel = e => { zoom3d -= e.deltaY * 0.001; zoom3d = Math.max(0.5, Math.min(2.5, zoom3d)); };
+}
+
+// ========================================
+// GARDEN
+// ========================================
+function plantFlower(emoji) {
+  const scene = document.getElementById('garden-scene');
+  const f = document.createElement('div');
+  f.className = 'garden-flower-planted';
+  f.textContent = emoji;
+  f.style.left = (10 + Math.random() * 75) + '%';
+  f.style.animationDelay = Math.random() * 2 + 's';
+  f.style.fontSize = (1.5 + Math.random() * 0.8) + 'rem';
+  scene.appendChild(f);
+  state.gardenFlowers.push(emoji);
+  burst(window.innerWidth/2, 300, 12, '#6BCFB2');
+
+  if (state.gardenFlowers.length === 1) unlock('first-garden', '🌻 ¡Jardín comenzado!');
+  if (state.gardenFlowers.length >= 8) unlock('full-garden', '⭐ ¡Jardín lleno!');
+}
+
+function clearGarden() {
+  const scene = document.getElementById('garden-scene');
+  scene.querySelectorAll('.garden-flower-planted').forEach(f => f.remove());
+  state.gardenFlowers = [];
+}
+
+function spawnGardenAnimals() {
+  const scene = document.getElementById('garden-scene');
+  scene.querySelectorAll('.butterfly, .petal-fall').forEach(f => f.remove());
+
+  const animals = ['🦋','🐝','🦋'];
+  animals.forEach((a, i) => {
+    const el = document.createElement('div');
+    el.className = 'butterfly';
+    el.textContent = a;
+    el.style.animationDuration = (8 + i*3) + 's';
+    el.style.animationDelay = (i*4) + 's';
+    scene.appendChild(el);
+  });
+
+  const petals = ['🌸','🌺','✿'];
+  for (let i = 0; i < 4; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal-fall';
+    p.textContent = petals[i % petals.length];
+    p.style.left = (10 + i * 22) + '%';
+    p.style.animationDuration = (4 + Math.random()*3) + 's';
+    p.style.animationDelay = (i * 1.5) + 's';
+    scene.appendChild(p);
+  }
+}
+
+// ========================================
+// WHATSAPP
+// ========================================
+function sendToWhatsApp(type) {
+  const phone = '50661182233';
+  let msg = '¡Hola! 🌸 Soy Nahomy y te envío ';
+  if (type === 'draw') msg += 'mi dibujo de flores ✏️🌸';
+  else if (type === 'bouquet') msg += 'mi ramo de flores 💐';
+  else msg += 'mi ramo en 3D 🌼✨';
+  msg += '\n\n(Creado en mi mundo mágico 🌈)';
+
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+
+  // Try to get canvas screenshot
+  if (type === 'draw' && drawCanvas) {
+    drawCanvas.toBlob(blob => {
+      const reader = new FileReader();
+      reader.onload = () => window.open(url, '_blank');
+      reader.readAsDataURL(blob);
+    });
+  } else if (type === '3d') {
+    // Capture the 3D canvas
+    const dst = document.getElementById('bouquet3d-canvas');
+    if (dst) {
+      const link = document.createElement('a');
+      link.download = 'nahomy-ramo3d.png';
+      link.href = dst.toDataURL();
+      link.click();
+    }
+    window.open(url, '_blank');
+  } else {
+    window.open(url, '_blank');
+  }
+
+  burst(window.innerWidth/2, window.innerHeight/2, 20, '#25D366');
+  playTone('magic');
+}
+
+// ========================================
+// CHICK - CANVAS DRAWN
+// ========================================
+let chickCanvas, chickCtx;
+let chickAnimFrame;
+let chickTime = 0;
+let chickCurrentAnim = 'idle'; // idle | dance | sleep | happy | sad
+let chickAnimTimer = 0;
+
+const CHICK_ACCESSORIES = {
+  hats: [
+    { id:'hat1', label:'Gorra 🎀', draw: drawHatBow },
+    { id:'hat2', label:'Top Hat 🎩', draw: drawHatTop },
+    { id:'hat3', label:'Birrete 🎓', draw: drawHatGrad },
+  ],
+  glasses: [
+    { id:'gl1', label:'Cool 😎', draw: drawGlassesCool },
+    { id:'gl2', label:'Redondos 🔵', draw: drawGlassesRound },
+    { id:'gl3', label:'Corazón 💖', draw: drawGlassesHeart },
+  ],
+  shirts: [
+    { id:'sh1', label:'Corazones 💕', draw: drawShirtHeart },
+    { id:'sh2', label:'Rayas 🏳️', draw: drawShirtStripe },
+  ],
+};
+
+let activeHat = null, activeGlasses = null, activeShirt = null;
+
+function initChickCanvas() {
+  chickCanvas = document.getElementById('chick-canvas');
+  if (!chickCanvas) return;
+  chickCtx = chickCanvas.getContext('2d');
+  chickCanvas.width = 200;
+  chickCanvas.height = 220;
+  if (chickAnimFrame) cancelAnimationFrame(chickAnimFrame);
+  animateChick();
+}
+
+function animateChick() {
+  chickTime += 0.04;
+  drawChick();
+  chickAnimFrame = requestAnimationFrame(animateChick);
+}
+
+function drawChick() {
+  if (!chickCtx) return;
+  const ctx = chickCtx;
+  const W = chickCanvas.width, H = chickCanvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const cx = W / 2;
+  let cy = H * 0.54;
+
+  // Animation offsets
+  let bodyScale = 1, bodyRotate = 0, bodyBob = 0, sadFilter = false;
+  if (chickCurrentAnim === 'idle') {
+    bodyBob = Math.sin(chickTime * 1.1) * 2.5;
+  } else if (chickCurrentAnim === 'dance') {
+    bodyRotate = Math.sin(chickTime * 4) * 0.18;
+    bodyBob = Math.abs(Math.sin(chickTime * 4)) * -8;
+    bodyScale = 1 + Math.abs(Math.sin(chickTime * 4)) * 0.08;
+  } else if (chickCurrentAnim === 'sleep') {
+    bodyBob = Math.sin(chickTime * 0.9) * 3;
+    bodyRotate = Math.sin(chickTime * 0.9) * 0.06;
+  } else if (chickCurrentAnim === 'happy') {
+    bodyBob = Math.abs(Math.sin(chickTime * 6)) * -12;
+    bodyScale = 1 + Math.abs(Math.sin(chickTime * 6)) * 0.1;
+  } else if (chickCurrentAnim === 'sad') {
+    bodyBob = Math.sin(chickTime * 1.5) * 1.5 + 4;
+    bodyRotate = Math.sin(chickTime * 1.8) * 0.07;
+    sadFilter = true;
+  }
+
+  ctx.save();
+  ctx.translate(cx, cy + bodyBob);
+  ctx.rotate(bodyRotate);
+  ctx.scale(bodyScale, bodyScale);
+  if (sadFilter) { ctx.filter = 'saturate(0.5) brightness(0.88)'; }
+
+  // === BODY ===
+  // Shadow
+  ctx.save();
+  ctx.fillStyle = 'rgba(180,120,0,0.12)';
+  ctx.beginPath();
+  ctx.ellipse(0, 56, 42, 8, 0, 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+
+  // Body (rounded oval)
+  const bodyGrd = ctx.createRadialGradient(-10, -10, 5, 0, 10, 52);
+  bodyGrd.addColorStop(0, '#FFE066');
+  bodyGrd.addColorStop(0.5, '#FFD020');
+  bodyGrd.addColorStop(1, '#F0B000');
+  ctx.beginPath();
+  ctx.ellipse(0, 18, 46, 50, 0, 0, Math.PI*2);
+  ctx.fillStyle = bodyGrd;
+  ctx.fill();
+  ctx.strokeStyle = '#E09A00';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  // Belly / chest (lighter patch)
+  ctx.beginPath();
+  ctx.ellipse(0, 26, 28, 32, 0, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(255,240,150,0.55)';
+  ctx.fill();
+
+  // === SHIRT (drawn OVER body, clipped to body shape) ===
+  if (activeShirt) {
+    // Clip to the body oval so shirt sits perfectly inside the body
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(0, 18, 46, 50, 0, 0, Math.PI*2);
+    ctx.clip();
+    activeShirt.draw(ctx, 0, 18);
+    ctx.restore();
+  }
+
+  // Wing left
+  ctx.save();
+  ctx.translate(-38, 10);
+  ctx.rotate(Math.sin(chickTime * (chickCurrentAnim==='dance'?4:1.1)) * 0.18 - 0.1);
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 14, 26, -0.5, 0, Math.PI*2);
+  ctx.fillStyle = '#FFCA00';
+  ctx.fill();
+  ctx.strokeStyle = '#D4A000';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+
+  // Wing right
+  ctx.save();
+  ctx.translate(38, 10);
+  ctx.rotate(-(Math.sin(chickTime * (chickCurrentAnim==='dance'?4:1.1)) * 0.18 - 0.1));
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 14, 26, 0.5, 0, Math.PI*2);
+  ctx.fillStyle = '#FFCA00';
+  ctx.fill();
+  ctx.strokeStyle = '#D4A000';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+
+  // Feet
+  [-14, 14].forEach((fx, fi) => {
+    const kick = chickCurrentAnim==='dance' ? Math.sin(chickTime*4 + fi*Math.PI) * 8 : 0;
+    ctx.save();
+    ctx.translate(fx + kick*0.3, 62);
+    ctx.strokeStyle = '#D4850A';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    // Leg
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0, 10 + kick*0.3); ctx.stroke();
+    // 3 toes
+    [[-10,5],[-2,12],[8,5]].forEach(([tx,ty]) => {
+      ctx.beginPath(); ctx.moveTo(0,10); ctx.lineTo(tx,ty+10); ctx.stroke();
+    });
+    ctx.restore();
+  });
+
+  // === HEAD ===
+  // Head circle
+  const headGrd = ctx.createRadialGradient(-8, -62, 4, 0, -55, 32);
+  headGrd.addColorStop(0, '#FFE87A');
+  headGrd.addColorStop(0.6, '#FFD020');
+  headGrd.addColorStop(1, '#F0B000');
+  ctx.beginPath();
+  ctx.ellipse(0, -52, 32, 30, 0, 0, Math.PI*2);
+  ctx.fillStyle = headGrd;
+  ctx.fill();
+  ctx.strokeStyle = '#E09A00';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  // Cheek flush
+  ctx.fillStyle = 'rgba(255,150,150,0.35)';
+  ctx.beginPath(); ctx.ellipse(-20, -46, 9, 6, 0.3, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(20, -46, 9, 6, -0.3, 0, Math.PI*2); ctx.fill();
+
+  // === GLASSES (drawn on head, before eyes) ===
+  if (activeGlasses) {
+    activeGlasses.draw(ctx, 0, -52);
+  }
+
+  // Eyes
+  if (chickCurrentAnim === 'sleep') {
+    // Sleeping eyes (closed lines)
+    ctx.strokeStyle = '#5A3000';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    [-11,11].forEach(ex => {
+      ctx.beginPath();
+      ctx.arc(ex, -53, 7, Math.PI*0.1, Math.PI*0.9);
+      ctx.stroke();
+    });
+    // ZZZ
+    ctx.font = 'bold 14px serif';
+    ctx.fillStyle = '#9090FF';
+    ctx.fillText('z', 30, -72);
+    ctx.font = 'bold 11px serif';
+    ctx.fillText('z', 40, -80);
+  } else if (chickCurrentAnim === 'sad') {
+    // Sad eyes (x x)
+    ctx.strokeStyle = '#5A3000';
+    ctx.lineWidth = 2.5;
+    [-11,11].forEach(ex => {
+      ctx.beginPath();
+      ctx.moveTo(ex-5, -58); ctx.lineTo(ex+5, -48);
+      ctx.moveTo(ex+5, -58); ctx.lineTo(ex-5, -48);
+      ctx.stroke();
+    });
+  } else {
+    // Normal or happy eyes
+    const eyeSize = chickCurrentAnim === 'happy' ? 8 : 7;
+    // White
+    ctx.fillStyle = 'white';
+    ctx.beginPath(); ctx.ellipse(-11, -53, eyeSize, eyeSize*1.1, 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(11, -53, eyeSize, eyeSize*1.1, 0, 0, Math.PI*2); ctx.fill();
+    // Pupil
+    ctx.fillStyle = '#2A1A00';
+    ctx.beginPath(); ctx.ellipse(-10, -53, 4, 4.5, 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(12, -53, 4, 4.5, 0, 0, Math.PI*2); ctx.fill();
+    // Sparkle
+    ctx.fillStyle = 'white';
+    ctx.beginPath(); ctx.arc(-8, -55, 1.5, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(14, -55, 1.5, 0, Math.PI*2); ctx.fill();
+    if (chickCurrentAnim === 'happy') {
+      // Star sparkles around eyes
+      ctx.fillStyle = '#FFD700';
+      ctx.font = '12px serif';
+      ctx.fillText('✨', -28, -62);
+      ctx.fillText('✨', 16, -62);
+    }
+  }
+
+  // Beak
+  ctx.save();
+  const beakWag = chickCurrentAnim === 'dance' ? Math.sin(chickTime*6)*0.15 : 0;
+  ctx.translate(0, -40);
+  ctx.rotate(beakWag);
+  // Upper beak
+  ctx.beginPath();
+  ctx.moveTo(-8, 0); ctx.lineTo(0, -6); ctx.lineTo(8, 0); ctx.closePath();
+  ctx.fillStyle = '#FF9F1C';
+  ctx.fill();
+  ctx.strokeStyle = '#E07A00'; ctx.lineWidth = 1.5; ctx.stroke();
+  // Lower beak
+  ctx.beginPath();
+  ctx.moveTo(-6, 0); ctx.lineTo(0, 4); ctx.lineTo(6, 0); ctx.closePath();
+  ctx.fillStyle = '#FFB830';
+  ctx.fill();
+  ctx.restore();
+
+  // Small tuft on top of head
+  ctx.strokeStyle = '#F0C000';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  const tDance = chickCurrentAnim==='dance' ? Math.sin(chickTime*4)*6 : 0;
+  [[0, -82, -4, -94], [-5, -80, -10, -91], [5, -80, 10, -91]].forEach(([x1,y1,x2,y2], i) => {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1+tDance*0.5);
+    ctx.lineTo(x2, y2 - tDance*(i%2===0?0.8:0.5));
+    ctx.stroke();
+  });
+
+  // === HAT (on top of head) ===
+  if (activeHat) {
+    activeHat.draw(ctx, 0, -82 + tDance * 0.5);
+  }
+
+  ctx.restore(); // main transform
+}
+
+// ---- Hat drawers ----
+function drawHatBow(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  // Headband
+  ctx.fillStyle = '#FF6EB4';
+  ctx.beginPath(); ctx.rect(-26, -4, 52, 8); ctx.fill();
+  // Bow left
+  ctx.fillStyle = '#FF9FCE';
+  ctx.beginPath(); ctx.moveTo(-4,0); ctx.lineTo(-22,-14); ctx.lineTo(-22,14); ctx.closePath(); ctx.fill();
+  // Bow right
+  ctx.beginPath(); ctx.moveTo(4,0); ctx.lineTo(22,-14); ctx.lineTo(22,14); ctx.closePath(); ctx.fill();
+  // Center knot
+  ctx.fillStyle = '#FF3A8C';
+  ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+function drawHatTop(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  // Brim
+  ctx.fillStyle = '#2D1B4E';
+  ctx.beginPath(); ctx.ellipse(0, 0, 30, 7, 0, 0, Math.PI*2); ctx.fill();
+  // Cylinder
+  ctx.fillStyle = '#3D2266';
+  ctx.fillRect(-18, -32, 36, 32);
+  ctx.fillStyle = '#2D1B4E';
+  ctx.beginPath(); ctx.ellipse(0, -32, 18, 5, 0, 0, Math.PI*2); ctx.fill();
+  // Band
+  ctx.fillStyle = '#FF6EB4';
+  ctx.fillRect(-18, -14, 36, 5);
+  // Shine
+  ctx.fillStyle = 'rgba(255,255,255,0.15)';
+  ctx.fillRect(-14, -30, 6, 24);
+  ctx.restore();
+}
+function drawHatGrad(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  // Board
+  ctx.fillStyle = '#1A237E';
+  ctx.fillRect(-24, -10, 48, 9);
+  ctx.fillStyle = '#283593';
+  ctx.beginPath(); ctx.ellipse(0, -10, 24, 5, 0, 0, Math.PI*2); ctx.fill();
+  // Tassel
+  ctx.strokeStyle = '#FFD700'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(20,-8); ctx.lineTo(26,4); ctx.stroke();
+  ctx.fillStyle = '#FFD700';
+  ctx.beginPath(); ctx.arc(26, 6, 4, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+// ---- Glasses drawers ----
+function drawGlassesCool(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  // Frames
+  const grd1 = ctx.createLinearGradient(-22,-10,22,10);
+  grd1.addColorStop(0,'#333'); grd1.addColorStop(1,'#222');
+  // Left lens
+  ctx.fillStyle = 'rgba(50,50,80,0.75)';
+  ctx.beginPath(); ctx.roundRect(-24, -9, 18, 13, 4); ctx.fill();
+  ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(-24, -9, 18, 13, 4); ctx.stroke();
+  // Right lens
+  ctx.fillStyle = 'rgba(50,50,80,0.75)';
+  ctx.beginPath(); ctx.roundRect(6, -9, 18, 13, 4); ctx.fill();
+  ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(6, -9, 18, 13, 4); ctx.stroke();
+  // Bridge
+  ctx.strokeStyle = '#333'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-6,-3); ctx.lineTo(6,-3); ctx.stroke();
+  // Temple arms
+  ctx.beginPath(); ctx.moveTo(-24,-2); ctx.lineTo(-32,0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(24,-2); ctx.lineTo(32,0); ctx.stroke();
+  // Shine
+  ctx.fillStyle = 'rgba(255,255,255,0.22)';
+  ctx.beginPath(); ctx.ellipse(-19,-5,4,3,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(11,-5,4,3,0,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+function drawGlassesRound(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  [-14, 14].forEach(gx => {
+    ctx.fillStyle = 'rgba(120,200,255,0.4)';
+    ctx.beginPath(); ctx.arc(gx, -3, 10, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#5090CC'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(gx, -3, 10, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.beginPath(); ctx.ellipse(gx-4, -7, 3, 2, 0, 0, Math.PI*2); ctx.fill();
+  });
+  ctx.strokeStyle = '#5090CC'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-4,-3); ctx.lineTo(4,-3); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-24,-2); ctx.lineTo(-32,0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(24,-2); ctx.lineTo(32,0); ctx.stroke();
+  ctx.restore();
+}
+function drawGlassesHeart(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  [-14, 14].forEach((gx,gi) => {
+    ctx.save(); ctx.translate(gx, -3); ctx.scale(0.55, 0.55);
+    ctx.fillStyle = gi===0 ? 'rgba(255,100,160,0.55)' : 'rgba(255,60,120,0.55)';
+    ctx.strokeStyle = '#D0006A'; ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(0,6); ctx.bezierCurveTo(-18,-8,-22,20,0,28); ctx.bezierCurveTo(22,20,18,-8,0,6);
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  });
+  ctx.strokeStyle = '#D0006A'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-6,-3); ctx.lineTo(6,-3); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-20,-3); ctx.lineTo(-30,0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(20,-3); ctx.lineTo(30,0); ctx.stroke();
+  ctx.restore();
+}
+
+// ---- Shirt drawers ---- (called clipped to body ellipse, origin = body center 0,18)
+function drawShirtHeart(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  // Fill the lower 2/3 of the body with shirt color
+  const sg = ctx.createLinearGradient(-46, -10, 46, 50);
+  sg.addColorStop(0, '#FF8EC4');
+  sg.addColorStop(1, '#FF5AA0');
+  ctx.fillStyle = sg;
+  ctx.fillRect(-46, -10, 92, 60);
+
+  // Collar V-shape (yellow belly color showing through at top)
+  ctx.fillStyle = '#FFE87A';
+  ctx.beginPath();
+  ctx.moveTo(-14, -10);
+  ctx.lineTo(0, 10);
+  ctx.lineTo(14, -10);
+  ctx.closePath();
+  ctx.fill();
+
+  // Heart decorations on shirt
+  ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  ctx.font = 'bold 15px serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('♥', -14, 22);
+  ctx.fillText('♥', 14, 12);
+  ctx.fillText('♥', 0, 38);
+
+  // Shirt bottom hem line
+  ctx.strokeStyle = 'rgba(210,40,100,0.35)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(-44, 40); ctx.lineTo(44, 40);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawShirtStripe(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  // Horizontal stripes filling the body
+  const stripeColors = ['#FFFDE7','#FFD54F','#FFFDE7','#FFD54F','#FFFDE7','#FFD54F'];
+  stripeColors.forEach((c, i) => {
+    ctx.fillStyle = c;
+    ctx.fillRect(-46, -10 + i * 11, 92, 11);
+  });
+
+  // Collar V (belly showing)
+  ctx.fillStyle = '#FFE87A';
+  ctx.beginPath();
+  ctx.moveTo(-14, -10);
+  ctx.lineTo(0, 10);
+  ctx.lineTo(14, -10);
+  ctx.closePath();
+  ctx.fill();
+
+  // Stripe dividers
+  ctx.strokeStyle = 'rgba(180,130,0,0.25)';
+  ctx.lineWidth = 1;
+  stripeColors.forEach((_, i) => {
+    if (i === 0) return;
+    ctx.beginPath();
+    ctx.moveTo(-46, -10 + i*11); ctx.lineTo(46, -10 + i*11);
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+
+// ========================================
+// CHICK SECTION LOGIC
+// ========================================
+let chickInterval;
+
+function initChickSection() {
+  initChickCanvas();
+  buildStatsGrid();
+  buildAccessories();
+  loadChickState();
+  startChickLoop();
+}
+
+function buildStatsGrid() {
+  const el = document.getElementById('stats-grid');
+  if (el.children.length > 0) return;
+  const statDefs = [
+    {key:'life', emoji:'❤️', label:'Vida', cls:'stat-life'},
+    {key:'cold', emoji:'❄️', label:'Frío', cls:'stat-cold'},
+    {key:'heat', emoji:'🔥', label:'Calor', cls:'stat-heat'},
+    {key:'hunger', emoji:'🍗', label:'Hambre', cls:'stat-hunger'},
+    {key:'sleep', emoji:'💤', label:'Sueño', cls:'stat-sleep'},
+  ];
+  statDefs.forEach(s => {
+    const row = document.createElement('div');
+    row.className = 'stat-row ' + s.cls;
+    row.innerHTML = `
+      <span class="stat-label">${s.emoji}</span>
+      <div class="stat-bar-wrap">
+        <div class="stat-bar" id="bar-${s.key}" style="width:${state.chickStats[s.key]}%"></div>
+      </div>
+      <span class="stat-val" id="val-${s.key}">${Math.round(state.chickStats[s.key])}%</span>
+    `;
+    el.appendChild(row);
+  });
+}
+
+function buildAccessories() {
+  const hatsEl = document.getElementById('hats-options');
+  const glassesEl = document.getElementById('glasses-options');
+  const shirtsEl = document.getElementById('shirts-options');
+  if (hatsEl.children.length > 0) return;
+
+  function makeAccBtn(item, el, getActive, setActive) {
+    const b = document.createElement('button');
+    b.className = 'acc-btn';
+    b.innerHTML = `<span style="font-size:0.85rem;font-weight:700;font-family:Nunito,sans-serif">${item.label}</span><span class="acc-tooltip">${item.label}</span>`;
+    b.style.fontSize = '0.85rem';
+    b.style.padding = '8px 12px';
+    b.addEventListener('click', () => {
+      const current = getActive();
+      if (current && current.id === item.id) {
+        setActive(null);
+        b.classList.remove('active');
+      } else {
+        setActive(item);
+        document.querySelectorAll(`#${el.id} .acc-btn`).forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        unlock('first-accessory', '🐥 ¡Primer accesorio equipado!');
+        playTone('flower');
+        burst(window.innerWidth/2, 200, 15, '#FFD93D');
+      }
+      saveChickState();
+    });
+    el.appendChild(b);
+  }
+
+  CHICK_ACCESSORIES.hats.forEach(h => makeAccBtn(h, hatsEl, ()=>activeHat, v=>{activeHat=v;}));
+  CHICK_ACCESSORIES.glasses.forEach(g => makeAccBtn(g, glassesEl, ()=>activeGlasses, v=>{activeGlasses=v;}));
+  CHICK_ACCESSORIES.shirts.forEach(s => makeAccBtn(s, shirtsEl, ()=>activeShirt, v=>{activeShirt=v;}));
+}
+
+function updateStats() {
+  Object.keys(state.chickStats).forEach(key => {
+    const bar = document.getElementById('bar-' + key);
+    const val = document.getElementById('val-' + key);
+    if (bar) bar.style.width = state.chickStats[key] + '%';
+    if (val) val.textContent = Math.round(state.chickStats[key]) + '%';
+  });
+}
+
+function updateChickMood() {
+  const s = state.chickStats;
+  const stage = document.getElementById('chick-stage');
+  const mood = document.getElementById('chick-mood');
+  const msg = document.getElementById('chick-msg');
+  if (!stage) return;
+
+  stage.classList.remove('chick-dance','chick-sleep','chick-happy','chick-sad');
+
+  const avg = (s.life + s.hunger + s.sleep) / 3;
+
+  if (s.sleep < 20) {
+    chickCurrentAnim = 'sleep';
+    stage.classList.add('chick-sleep');
+    mood.textContent = '😴';
+    if(msg) msg.textContent = 'Necesito dormir... 😴';
+  } else if (s.hunger < 20) {
+    chickCurrentAnim = 'sad';
+    stage.classList.add('chick-sad');
+    mood.textContent = '😢';
+    if(msg) msg.textContent = '¡Tengo mucha hambre! 🍗';
+  } else if (s.life < 30) {
+    chickCurrentAnim = 'sad';
+    stage.classList.add('chick-sad');
+    mood.textContent = '🥺';
+    if(msg) msg.textContent = '¡Necesito cuidados! 💕';
+  } else if (avg > 80) {
+    chickCurrentAnim = 'dance';
+    stage.classList.add('chick-dance');
+    mood.textContent = '🥰';
+    if(msg) msg.textContent = '¡Estoy muy feliz contigo! 💃';
+  } else {
+    chickCurrentAnim = 'idle';
+    mood.textContent = '😊';
+    if(msg) msg.textContent = '¡Me cuidas muy bien! 🌟';
+  }
+}
+
+function careAction(action) {
+  const msgs = {
+    feed: ['¡Qué rico! 🍗','¡Yummy! 😋','¡Gracias por comer! 🌟'],
+    sleep: ['Buenas noches... 💤','Zzz... 😴','¡Qué sueño tan rico! 🌙'],
+    warm: ['¡Ahora estoy calientito! 🧥','¡Gracias, ya no tengo frío! ❤️'],
+    cool: ['¡Refrescante! 💧','¡Ahh, qué rico! 🌊'],
+    play: ['¡Yay! ¡A jugar! 🎈','¡Esto es divertido! ⭐','¡Me encanta jugar! 🌈'],
+  };
+
+  const changes = {
+    feed: {hunger: 30},
+    sleep: {sleep: 35, life: 5},
+    warm: {cold: -25, life: 5},
+    cool: {heat: -25, life: 5},
+    play: {life: 15, sleep: -10},
+  };
+
+  Object.entries(changes[action] || {}).forEach(([key, delta]) => {
+    state.chickStats[key] = Math.max(0, Math.min(100, state.chickStats[key] + delta));
+  });
+
+  updateStats();
+  updateChickMood();
+  playTone('care');
+
+  const mArr = msgs[action];
+  document.getElementById('chick-msg').textContent = mArr[Math.floor(Math.random() * mArr.length)];
+  burst(window.innerWidth/2, 250, 15, '#FFD93D');
+
+  // Trigger happy animation briefly
+  const prevAnim = chickCurrentAnim;
+  chickCurrentAnim = 'happy';
+  setTimeout(() => { chickCurrentAnim = prevAnim; updateChickMood(); }, 1400);
+
+  saveChickState();
+}
+
+function petChick() {
+  burst(window.innerWidth/2, 250, 10, '#FFB3D9');
+  playTone('flower');
+  const prevAnim = chickCurrentAnim;
+  chickCurrentAnim = 'happy';
+  setTimeout(() => { chickCurrentAnim = prevAnim; }, 1200);
+  document.getElementById('chick-msg').textContent = ['¡Me haces cosquillas! 🤭','¡Hehe! 😄','¡Te quiero mucho! 💕'][Math.floor(Math.random()*3)];
+}
+
+function startChickLoop() {
+  if (chickInterval) clearInterval(chickInterval);
+  chickInterval = setInterval(() => {
+    if (state.currentScreen !== 'chick') return;
+    // Natural decay
+    state.chickStats.hunger = Math.max(0, state.chickStats.hunger - 1.5);
+    state.chickStats.sleep = Math.max(0, state.chickStats.sleep - 0.8);
+    state.chickStats.cold = Math.max(0, state.chickStats.cold - 0.5);
+    state.chickStats.heat = Math.max(0, state.chickStats.heat + 0.3);
+    // Life affected by needs
+    if (state.chickStats.hunger < 15 || state.chickStats.sleep < 10) {
+      state.chickStats.life = Math.max(0, state.chickStats.life - 1);
+    }
+    updateStats();
+    updateChickMood();
+    saveChickState();
+  }, 3000);
+}
+
+function saveChickState() {
+  localStorage.setItem('nahomy-chick', JSON.stringify(state.chickStats));
+}
+
+function loadChickState() {
+  const saved = localStorage.getItem('nahomy-chick');
+  if (saved) {
+    try { Object.assign(state.chickStats, JSON.parse(saved)); } catch(e) {}
+  }
+  updateStats();
+  updateChickMood();
+}
+
+// ========================================
+// INIT
+// ========================================
+window.addEventListener('DOMContentLoaded', () => {
+  spawnFloatingFlowers();
+
+  // Welcome screen auto-init
+  setTimeout(() => {
+    burst(window.innerWidth/2, window.innerHeight/2, 30);
+  }, 500);
+});
+
+// Handle resize
+window.addEventListener('resize', () => {
+  // Resize bouquet3d canvas if visible
+  if (state.currentScreen === '3d') {
+    const src = document.getElementById('bouquet-canvas');
+    const dst = document.getElementById('bouquet3d-canvas');
+    if (src && dst) {
+      const size = Math.min(window.innerWidth * 0.85, window.innerHeight * 0.72, 380);
+      dst.style.width = size + 'px';
+      dst.style.height = Math.round(size * (dst.height / dst.width)) + 'px';
+    }
+  }
+});
+</script>
+</body>
+</html>
